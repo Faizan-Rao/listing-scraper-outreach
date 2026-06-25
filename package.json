@@ -1,0 +1,36 @@
+{
+  "name": "listing-scraper-outreach",
+  "version": "1.0.0",
+  "description": "CSV -> SQLite (Drizzle) -> Playwright email scraper -> Gmail SMTP outreach pipeline",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "import": "tsx src/import.ts",
+    "scrape": "tsx src/scrape.ts",
+    "send": "tsx src/send.ts",
+    "status": "tsx src/status.ts",
+    "pipeline": "tsx src/pipeline.ts",
+    "playwright:install": "playwright install chromium"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.33.0",
+    "googleapis": "^144.0.0",
+    "nodemailer": "^6.9.15",
+    "p-queue": "^8.0.1",
+    "pino": "^9.4.0",
+    "pino-pretty": "^11.2.2",
+    "playwright": "^1.47.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.5",
+    "@types/nodemailer": "^6.4.16",
+    "drizzle-kit": "^0.24.2",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2"
+  }
+}

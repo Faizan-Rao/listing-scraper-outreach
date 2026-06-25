@@ -1,0 +1,14 @@
+Hi {{name}} team,
+
+I came across {{name}} ({{category}}) and wanted to reach out directly.
+We work with businesses in the {{category}} space and thought there could be
+a relevant fit worth a quick conversation.
+
+If this isn't relevant to you, no worries at all -- just let us know
+and we'll make sure not to follow up again.
+
+Best regards,
+{{senderName}}
+
+---
+{{unsubscribeText}}
