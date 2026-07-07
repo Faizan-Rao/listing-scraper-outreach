@@ -12,6 +12,7 @@
     "send": "tsx src/send.ts",
     "status": "tsx src/status.ts",
     "pipeline": "tsx src/pipeline.ts",
+    "update-filenames": "tsx src/update-filenames.ts",
     "playwright:install": "playwright install chromium"
   },
   "dependencies": {

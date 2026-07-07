@@ -1,54 +1,14 @@
 import "dotenv/config";
 import fs from "node:fs";
+import path from "node:path";
 import csvParser from "csv-parser";
 import { db } from "./db/client.js";
 import { listings } from "./db/schema.js";
 import { eq } from "drizzle-orm";
-import { cleanField, normalizeWebsite, buildDedupeKey } from "./utils/sanitize.js";
+import { cleanField, normalizeWebsite, buildDedupeKey, resolveKnownColumns, type RawRow } from "./utils/sanitize.js";
 import { logger } from "./utils/logger.js";
 
-interface RawRow {
-  [key: string]: string;
-}
 
-// Map of "known" CSV header variants -> our typed column. Matching is
-// case-insensitive and tolerant of minor naming differences so the same
-// importer works across slightly different scraper exports.
-const HEADER_ALIASES: Record<string, string[]> = {
-  name: ["name", "company", "company name", "business name", "title"],
-  category: ["category", "type", "business type", "industry"],
-  address: ["address", "location", "full address"],
-  phone: ["phone", "phone number", "contact", "telephone"],
-  website: ["website", "url", "site", "web", "domain"],
-  rating: ["rating", "stars", "score"],
-  reviewCount: ["reviewcount", "review count", "reviews", "number of reviews"],
-  mapsUrl: ["mapsurl", "maps url", "google maps url", "map link", "gmaps"],
-};
-
-function normalizeHeader(h: string): string {
-  return h.trim().toLowerCase().replace(/[\s_]+/g, " ");
-}
-
-function resolveKnownColumns(row: RawRow): {
-  known: Record<string, string | undefined>;
-  matchedHeaders: Set<string>;
-} {
-  const known: Record<string, string | undefined> = {};
-  const matchedHeaders = new Set<string>();
-
-  for (const [field, aliases] of Object.entries(HEADER_ALIASES)) {
-    const normalizedAliases = aliases.map(normalizeHeader);
-    const matchKey = Object.keys(row).find((key) =>
-      normalizedAliases.includes(normalizeHeader(key))
-    );
-    if (matchKey) {
-      known[field] = row[matchKey];
-      matchedHeaders.add(matchKey);
-    }
-  }
-
-  return { known, matchedHeaders };
-}
 
 async function importCsv(filePath: string) {
   if (!fs.existsSync(filePath)) {
@@ -72,7 +32,8 @@ async function importCsv(filePath: string) {
       .on("error", reject);
   });
 
-  logger.info({ count: rows.length, filePath }, "CSV parsed, starting import.");
+  const filename = path.basename(filePath);
+  logger.info({ count: rows.length, filePath, filename }, "CSV parsed, starting import.");
 
   for (const row of rows) {
     total++;
@@ -122,6 +83,7 @@ async function importCsv(filePath: string) {
           rating: Number.isFinite(rating as number) ? rating : null,
           reviewCount: Number.isFinite(reviewCount as number) ? reviewCount : null,
           mapsUrl,
+          filename,
           rawData,
           updatedAt: new Date(),
         })
@@ -138,6 +100,7 @@ async function importCsv(filePath: string) {
           rating: Number.isFinite(rating as number) ? rating : null,
           reviewCount: Number.isFinite(reviewCount as number) ? reviewCount : null,
           mapsUrl,
+          filename,
           rawData,
           dedupeKey,
           emailStatus,

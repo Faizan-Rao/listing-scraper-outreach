@@ -23,6 +23,7 @@ export const listings = sqliteTable("listings", {
   rating: real("rating"),
   reviewCount: integer("review_count"),
   mapsUrl: text("maps_url"),
+  filename: text("filename"),
 
   // Full original row as JSON — keeps import dynamic for varying CSV shapes.
   rawData: text("raw_data", { mode: "json" }).$type<Record<string, unknown>>(),

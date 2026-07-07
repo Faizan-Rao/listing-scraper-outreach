@@ -104,3 +104,46 @@ const USER_AGENTS = [
 export function randomUserAgent(): string {
   return USER_AGENTS[Math.floor(Math.random() * USER_AGENTS.length)];
 }
+
+export interface RawRow {
+  [key: string]: string;
+}
+
+// Map of "known" CSV header variants -> our typed column. Matching is
+// case-insensitive and tolerant of minor naming differences so the same
+// importer works across slightly different scraper exports.
+export const HEADER_ALIASES: Record<string, string[]> = {
+  name: ["name", "company", "company name", "business name", "title"],
+  category: ["category", "type", "business type", "industry"],
+  address: ["address", "location", "full address"],
+  phone: ["phone", "phone number", "contact", "telephone"],
+  website: ["website", "url", "site", "web", "domain"],
+  rating: ["rating", "stars", "score"],
+  reviewCount: ["reviewcount", "review count", "reviews", "number of reviews"],
+  mapsUrl: ["mapsurl", "maps url", "google maps url", "map link", "gmaps"],
+};
+
+export function normalizeHeader(h: string): string {
+  return h.trim().toLowerCase().replace(/[\s_]+/g, " ");
+}
+
+export function resolveKnownColumns(row: RawRow): {
+  known: Record<string, string | undefined>;
+  matchedHeaders: Set<string>;
+} {
+  const known: Record<string, string | undefined> = {};
+  const matchedHeaders = new Set<string>();
+
+  for (const [field, aliases] of Object.entries(HEADER_ALIASES)) {
+    const normalizedAliases = aliases.map(normalizeHeader);
+    const matchKey = Object.keys(row).find((key) =>
+      normalizedAliases.includes(normalizeHeader(key))
+    );
+    if (matchKey) {
+      known[field] = row[matchKey];
+      matchedHeaders.add(matchKey);
+    }
+  }
+
+  return { known, matchedHeaders };
+}

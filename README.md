@@ -2,10 +2,9 @@
 
 CSV → SQLite (Drizzle ORM) → Playwright email scraper → Gmail SMTP outreach.
 
-Built and tested against a real Google-Maps-style export (`data/Dubai.csv`, 50
-software-house listings in Dubai), but the importer is schema-agnostic: any
+Built and tested against real Google-Maps-style exports (`data/Dubai.csv`, `data/Colorado.csv`, etc.), but the importer is schema-agnostic: any
 CSV with similar columns (or extra/different ones) will import fine, since
-every original column is preserved as JSON in `raw_data`.
+every original column is preserved as JSON in `raw_data` and the source CSV name is tracked in the `filename` column.
 
 ## 1. Setup
 
@@ -33,7 +32,8 @@ npm run db:migrate     # applies migrations to data/listings.db
 ## 3. Run each stage
 
 ```bash
-npm run import -- ./data/Dubai.csv   # or just `npm run import` (uses CSV_PATH from .env)
+npm run import -- ./data/Dubai.csv   # or just `npm run import` (uses CSV_PATH from .env; records source filename)
+npm run update-filenames              # scans data/ for .csv files and updates filename column by matching URLs
 npm run scrape                        # Playwright scrapes emails for 'pending' rows
 npm run send                          # Gmail SMTP sends to 'scraped' rows
 npm run status                        # prints counts grouped by email_status
@@ -96,6 +96,7 @@ src/
   scrape.ts                Playwright email scraper
   send.ts                   Gmail SMTP sender
   status.ts                  Status summary CLI
+  update-filenames.ts         Scans CSVs & updates filename column in listings table
   pipeline.ts                 Runs import -> scrape -> send -> status
   utils/sanitize.ts            Cleaning, URL normalization, email regex, delay helpers
   utils/logger.ts                Pino logger
