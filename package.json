@@ -13,6 +13,7 @@
     "status": "tsx src/status.ts",
     "pipeline": "tsx src/pipeline.ts",
     "update-filenames": "tsx src/update-filenames.ts",
+    "test:email": "tsx src/test-email.ts",
     "playwright:install": "playwright install chromium"
   },
   "dependencies": {

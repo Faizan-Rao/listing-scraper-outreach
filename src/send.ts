@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { db } from "./db/client.js";
 import { listings } from "./db/schema.js";
-import { eq } from "drizzle-orm";
+import { eq, and, or, like } from "drizzle-orm";
 import { createGmailTransport } from "./utils/gmailTransport.js";
 import { SendRateTracker } from "./utils/sendRateTracker.js";
 import { randomDelayMs, sleep } from "./utils/sanitize.js";
@@ -29,10 +29,29 @@ const textTemplate = fs.readFileSync(
   "utf-8"
 );
 
+function getFilenameFilter(): string | undefined {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg.startsWith("--filename=") || arg.startsWith("--category=") || arg.startsWith("-f=")) {
+      return arg.split("=")[1];
+    }
+    if (arg === "--filename" || arg === "--category" || arg === "-f") {
+      return args[i + 1];
+    }
+    if (!arg.startsWith("-")) {
+      return arg;
+    }
+  }
+  return process.env.FILENAME_FILTER || process.env.SEND_FILENAME;
+}
+
 function render(template: string, vars: Record<string, string>): string {
   let out = template;
   for (const [key, value] of Object.entries(vars)) {
-    out = out.replaceAll(`{{${key}}}`, value);
+    // Matches {{key}}, {{ key }}, case insensitive
+    const regex = new RegExp(`\\{\\{\\s*${key}\\s*\\}\\}`, "gi");
+    out = out.replace(regex, value);
   }
   return out;
 }
@@ -43,18 +62,36 @@ async function run() {
   const senderEmail = process.env.GMAIL_SENDER_EMAIL!;
   const senderName = process.env.GMAIL_SENDER_NAME || senderEmail;
 
+  const filterArg = getFilenameFilter();
+  const conditions = [eq(listings.emailStatus, "scraped")];
+
+  if (filterArg) {
+    const cleanFilter = filterArg.trim();
+    logger.info({ filter: cleanFilter }, "Filtering candidates by filename or category.");
+
+    const exactFilename = eq(listings.filename, cleanFilter);
+    const withCsv = !cleanFilter.toLowerCase().endsWith(".csv")
+      ? eq(listings.filename, `${cleanFilter}.csv`)
+      : eq(listings.filename, cleanFilter.replace(/\.csv$/i, ""));
+    const likeFilename = like(listings.filename, `%${cleanFilter}%`);
+    const likeCategory = like(listings.category, `%${cleanFilter}%`);
+
+    conditions.push(or(exactFilename, withCsv, likeFilename, likeCategory)!);
+  }
+
   const candidates = await db
     .select({
       id: listings.id,
       name: listings.name,
       category: listings.category,
       email: listings.email,
+      filename: listings.filename,
     })
     .from(listings)
-    .where(eq(listings.emailStatus, "scraped"));
+    .where(and(...conditions));
 
   if (candidates.length === 0) {
-    logger.info("No scraped-but-unsent listings found.");
+    logger.info("No scraped-but-unsent listings found matching criteria.");
     return;
   }
 
@@ -78,12 +115,33 @@ async function run() {
 
     const { allowed, reason } = tracker.canSend();
     if (!allowed) {
-      logger.warn({ reason }, "Send cap reached — stopping run (resume later or tomorrow).");
+      if (reason && reason.includes("Hourly")) {
+        const now = new Date();
+        const nextHour = new Date(now);
+        nextHour.setHours(now.getHours() + 1, 0, 0, 0);
+        const msUntilNextHour = nextHour.getTime() - now.getTime();
+        const safetyJitter = randomDelayMs(15000, 45000); // 15s to 45s extra buffer
+        const totalWaitMs = msUntilNextHour + safetyJitter;
+        const waitMinutes = Math.ceil(totalWaitMs / 60000);
+
+        logger.info(
+          { reason, waitMinutes },
+          `Hourly anti-ban limit reached (${MAX_PER_HOUR}/hour). Auto-pausing for ${waitMinutes}m until the next hour window begins to keep account safe from spam/ban triggers...`
+        );
+        await sleep(totalWaitMs);
+        continue;
+      }
+
+      logger.warn({ reason }, `Daily send cap reached (${MAX_PER_DAY}/day) — stopping send run until tomorrow.`);
       break;
     }
 
+    const companyName = (listing.name && listing.name.trim() !== "") ? listing.name.trim() : "your team";
     const vars = {
-      name: listing.name || "there",
+      name: companyName,
+      Company_Name: companyName,
+      company_name: companyName,
+      companyName: companyName,
       category: listing.category || "your industry",
       senderName,
       unsubscribeText: UNSUBSCRIBE_TEXT,

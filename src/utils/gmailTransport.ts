@@ -8,15 +8,30 @@ export function createGmailTransport(): Transporter {
     GMAIL_CLIENT_SECRET,
     GMAIL_REFRESH_TOKEN,
     GMAIL_APP_PASSWORD,
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_SECURE,
   } = process.env;
 
-  if (!GMAIL_SENDER_EMAIL) {
-    throw new Error("GMAIL_SENDER_EMAIL is required in .env");
+  if (!GMAIL_SENDER_EMAIL || GMAIL_SENDER_EMAIL === "youraddress@gmail.com") {
+    throw new Error("GMAIL_SENDER_EMAIL is required and must be valid in .env");
   }
 
-  const hasOAuth2 = GMAIL_CLIENT_ID && GMAIL_CLIENT_SECRET && GMAIL_REFRESH_TOKEN;
+  const isValidAppPassword =
+    GMAIL_APP_PASSWORD &&
+    GMAIL_APP_PASSWORD.trim() !== "" &&
+    !GMAIL_APP_PASSWORD.includes("your-16-digit");
 
-  if (hasOAuth2) {
+  const isValidOAuth2 =
+    GMAIL_CLIENT_ID &&
+    !GMAIL_CLIENT_ID.includes("your-client-id") &&
+    GMAIL_CLIENT_SECRET &&
+    !GMAIL_CLIENT_SECRET.includes("your-client-secret") &&
+    GMAIL_REFRESH_TOKEN &&
+    !GMAIL_REFRESH_TOKEN.includes("your-refresh-token");
+
+  // If OAuth2 credentials are valid and App Password is not provided, use OAuth2
+  if (isValidOAuth2 && !isValidAppPassword) {
     return nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -29,18 +44,26 @@ export function createGmailTransport(): Transporter {
     });
   }
 
-  if (GMAIL_APP_PASSWORD) {
+  // If App Password is provided (or explicit SMTP configuration), use SMTP with App Password
+  if (isValidAppPassword) {
+    const host = SMTP_HOST || "smtp.gmail.com";
+    const port = Number(SMTP_PORT || 465);
+    const secure = SMTP_SECURE !== undefined ? SMTP_SECURE === "true" : port === 465;
+
     return nodemailer.createTransport({
-      service: "gmail",
+      host,
+      port,
+      secure,
       auth: {
         user: GMAIL_SENDER_EMAIL,
-        pass: GMAIL_APP_PASSWORD,
+        pass: GMAIL_APP_PASSWORD.replace(/\s+/g, ""), // strip spaces if any were pasted
       },
     });
   }
 
   throw new Error(
-    "No Gmail credentials configured. Set either GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN (OAuth2) " +
-      "or GMAIL_APP_PASSWORD in .env."
+    "No valid Gmail credentials configured. Set either GMAIL_APP_PASSWORD (with GMAIL_SENDER_EMAIL) " +
+      "or valid OAuth2 credentials (GMAIL_CLIENT_ID/SECRET/REFRESH_TOKEN) in .env."
   );
 }
+

@@ -1,14 +1,510 @@
-Hi {{name}} team,
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
 
-I came across {{name}} ({{category}}) and wanted to reach out directly.
-We work with businesses in the {{category}} space and thought there could be
-a relevant fit worth a quick conversation.
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta content="telephone=no" name="format-detection">
+  <title>Engineering Partnerships - Metaron Solutions</title>
 
-If this isn't relevant to you, no worries at all -- just let us know
-and we'll make sure not to follow up again.
+  <!--[if !mso]><!-->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <!--<![endif]-->
 
-Best regards,
-{{senderName}}
+  <!--[if lte mso 11]>
+  <style type="text/css">
+    .fallback-font {
+      font-family: Arial, sans-serif !important;
+    }
+  </style>
+  <![endif]-->
 
----
-{{unsubscribeText}}
+  <style type="text/css">
+    /* Global Resets */
+    #outlook a {
+      padding: 0;
+    }
+
+    .ExternalClass {
+      width: 100%;
+    }
+
+    .ExternalClass,
+    .ExternalClass p,
+    .ExternalClass span,
+    .ExternalClass font,
+    .ExternalClass td,
+    .ExternalClass div {
+      line-height: 100%;
+    }
+
+    p,
+    a,
+    li,
+    td,
+    body,
+    table {
+      -ms-text-size-adjust: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+      border-collapse: collapse;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      outline: none;
+      text-decoration: none;
+    }
+
+    body {
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+
+    /* Custom Styles */
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+
+    .logo-img {
+      max-width: 160px;
+      height: auto;
+    }
+
+    /* Responsive Rules */
+    @media only screen and (max-width: 600px) {
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+
+      .mobile-padding {
+        padding: 24px 15px !important;
+      }
+
+      .col-stack {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+        margin-bottom: 20px !important;
+      }
+
+      .button-full {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+      }
+
+      .heading-main {
+        font-size: 26px !important;
+        line-height: 32px !important;
+      }
+
+      .service-title {
+        font-size: 16px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="fallback-font"
+  style="background-color: #f8fafc; margin: 0; padding: 0; font-family: 'Outfit', 'Nunito', 'Segoe UI', Arial, sans-serif; color: #0f172a;">
+
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0"
+    style="background-color: #f8fafc; width: 100%; table-layout: fixed;">
+    <tbody>
+      <tr>
+        <td align="center" valign="top" style="padding: 40px 0 60px 0;">
+
+          <!-- Outer 600px Container -->
+          <table class="container" role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"
+            style="width: 600px; max-width: 600px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);">
+            <tbody>
+
+              <!-- Brand Header -->
+              <tr>
+                <td class="mobile-padding" align="left" valign="middle"
+                  style="padding: 30px 40px 20px 40px; background-color: #ffffff; border-bottom: 1px solid #f1f5f9;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <tr>
+                        <!-- Logo (Text/Image fallback for reliable email delivery) -->
+                        <td align="left" valign="middle">
+                          <a href="https://metaron-solutions.site" target="_blank"
+                            style="text-decoration: none; color: #0f172a;">
+                            <!-- Replace with absolute URL of hosted logo once deployed. E.g. https://metaronsolutions.com/logo.png -->
+                            <img class="logo-img" src="https://metaron-solutions.site/logo.png" alt="Metaron Solutions"
+                              width="160"
+                              style="display: block; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: bold; color: #0f172a; border: 0;" />
+                          </a>
+                        </td>
+                        <td align="right" valign="middle">
+                          <span
+                            style="font-family: Nunito, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #0f172a; text-transform: uppercase;">
+                            Engineering Partnership
+                          </span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Black Divider Line -->
+              <tr>
+                <td height="3" style="font-size: 1px; line-height: 1px; background-color: #0f172a;">
+                  &nbsp;</td>
+              </tr>
+
+              <!-- Email Body / Copy -->
+              <tr>
+                <td class="mobile-padding" align="left" valign="top" style="padding: 40px 40px 20px 40px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <!-- Greeting -->
+                      <tr>
+                        <td align="left" valign="top"
+                          style="padding-bottom: 20px; font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 24px; color: #0f172a;">
+                          Greetings,
+                        </td>
+                      </tr>
+
+                      <!-- Intro Pitch -->
+                      <tr>
+                        <td align="left" valign="top"
+                          style="padding-bottom: 20px; font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 26px; color: #334155;">
+                          My name is Muhammad Hamza Raza, CEO of a new startup <strong>Metaron Solutions</strong>. I
+                          came across {{Company_Name}} while researching companies in your space and thought it was
+                          worth reaching out.
+                        </td>
+                      </tr>
+
+                      <!-- Founder Statement -->
+                      <tr>
+                        <td align="left" valign="top"
+                          style="padding-bottom: 20px; font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 26px; color: #334155;">
+                          I'm the founder of Metaron Solutions, where we partner with startups, software companies, and
+                          digital agencies that need more experienced and well trained engineering capacity without the
+                          time and cost of hiring in-house.
+                        </td>
+                      </tr>
+
+                      <!-- Partnership Capabilities -->
+                      <tr>
+                        <td align="left" valign="top"
+                          style="padding-bottom: 24px; font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 26px; color: #334155;">
+                          Whether it's helping launch a new product, speeding up development, modernizing an existing
+                          platform, or adding AI-powered features, we work as an extension of our partners' teams.
+                        </td>
+                      </tr>
+
+                      <!-- Services Header -->
+                      <tr>
+                        <td align="left" valign="top" style="padding-bottom: 16px;">
+                          <h2 class="heading-main fallback-font"
+                            style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; line-height: 28px; color: #0f172a; letter-spacing: -0.01em;">
+                            Here's how we typically help:
+                          </h2>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Services list structured as clean bullet points -->
+              <tr>
+                <td class="mobile-padding" align="left" valign="top" style="padding: 0 40px 30px 40px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <!-- List Item 1: Custom Software -->
+                      <tr>
+                        <td align="left" valign="top" width="20"
+                          style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 24px; color: #0f172a; padding-bottom: 16px; font-weight: bold;">
+                          &bull;
+                        </td>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 24px; color: #334155; padding-bottom: 16px;">
+                          <strong style="color: #0f172a; font-family: 'Outfit', sans-serif;">Custom Software
+                            Development</strong> &ndash; Web applications, SaaS platforms, internal tools, and mobile
+                          apps.
+                        </td>
+                      </tr>
+                      <!-- List Item 2: AI & Automation -->
+                      <tr>
+                        <td align="left" valign="top" width="20"
+                          style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 24px; color: #0f172a; padding-bottom: 16px; font-weight: bold;">
+                          &bull;
+                        </td>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 24px; color: #334155; padding-bottom: 16px;">
+                          <strong style="color: #0f172a; font-family: 'Outfit', sans-serif;">AI &amp;
+                            Automation</strong> &ndash; AI assistants, workflow automation, intelligent document
+                          processing, chatbots, and business process automation.
+                        </td>
+                      </tr>
+                      <!-- List Item 3: Dedicated Dev Teams -->
+                      <tr>
+                        <td align="left" valign="top" width="20"
+                          style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 24px; color: #0f172a; padding-bottom: 16px; font-weight: bold;">
+                          &bull;
+                        </td>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 24px; color: #334155; padding-bottom: 16px;">
+                          <strong style="color: #0f172a; font-family: 'Outfit', sans-serif;">Dedicated Development
+                            Teams</strong> &ndash; Frontend, backend, full-stack, mobile, QA, DevOps, and UI/UX
+                          specialists who integrate seamlessly with your existing team.
+                        </td>
+                      </tr>
+                      <!-- List Item 4: Long-Term Engineering -->
+                      <tr>
+                        <td align="left" valign="top" width="20"
+                          style="font-family: 'Outfit', sans-serif; font-size: 18px; line-height: 24px; color: #0f172a; padding-bottom: 0px; font-weight: bold;">
+                          &bull;
+                        </td>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 24px; color: #334155; padding-bottom: 0px;">
+                          <strong style="color: #0f172a; font-family: 'Outfit', sans-serif;">Long-Term Product
+                            Engineering</strong> &ndash; Ongoing development, maintenance, feature delivery, scaling,
+                          and technical support for growing products.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Pitch Outro -->
+              <tr>
+                <td class="mobile-padding" align="left" valign="top" style="padding: 0 40px 30px 40px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <tr>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 26px; color: #334155; padding-bottom: 20px;">
+                          We're looking to build long-term relationships with companies that may occasionally need extra
+                          engineering support or a trusted technical partner for future projects.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 16px; line-height: 26px; color: #334155; padding-bottom: 24px;">
+                          If that's something your team ever considers, I'd be happy to introduce ourselves and learn
+                          more about what you're building.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td align="left" valign="top"
+                          style="font-family: 'Outfit', 'Nunito', sans-serif; font-size: 16px; font-weight: 600; line-height: 26px; color: #0f172a; padding-bottom: 24px;">
+                          Would you be open to a quick 15-minute conversation sometime next week?
+                        </td>
+                      </tr>
+
+                      <!-- CTA & WhatsApp Buttons -->
+                      <tr>
+                        <td align="left" valign="top" style="padding-bottom: 10px;">
+                          <!-- Container Table for Side-by-Side buttons -->
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0" align="left"
+                            class="button-full">
+                            <tbody>
+                              <tr>
+                                <!-- Cal.com Button -->
+                                <td class="col-stack" align="left" valign="middle"
+                                  style="padding-right: 12px; padding-bottom: 10px;">
+                                  <!--[if mso]>
+                                  <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://cal.com/metaron-solutions-meeting/30min" style="height:48px;v-text-anchor:middle;width:180px;" arcsize="12%" stroke="f" fillcolor="#0f172a">
+                                    <w:anchorlock/>
+                                    <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">Let's Connect</center>
+                                  </v:roundrect>
+                                  <![endif]-->
+                                  <!--[if !mso]><!-->
+                                  <a class="button-full" href="https://cal.com/metaron-solutions-meeting/30min"
+                                    target="_blank"
+                                    style="background-color: #0f172a; color: #ffffff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; padding: 12px 24px; border-radius: 6px; display: inline-block; transition: background-color 0.2s ease; box-shadow: 0 4px 14px 0 rgba(15, 23, 42, 0.15);">
+                                    Let's Connect
+                                  </a>
+                                  <!--<![endif]-->
+                                </td>
+
+                                <!-- WhatsApp Button -->
+                                <td class="col-stack" align="left" valign="middle" style="padding-bottom: 10px;">
+                                  <!--[if mso]>
+                                  <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://wa.me/923336795534" style="height:48px;v-text-anchor:middle;width:150px;" arcsize="12%" stroke="f" fillcolor="#25D366">
+                                    <w:anchorlock/>
+                                    <center style="color:#ffffff;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;">WhatsApp</center>
+                                  </v:roundrect>
+                                  <![endif]-->
+                                  <!--[if !mso]><!-->
+                                  <a class="button-full" href="https://wa.me/923336795534" target="_blank"
+                                    style="background-color: #25D366; color: #ffffff; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 6px; display: inline-block; transition: background-color 0.2s ease; box-shadow: 0 4px 14px 0 rgba(37, 211, 102, 0.25);">
+                                    <table role="presentation" cellspacing="0" cellpadding="0" border="0"
+                                      style="display: inline-block; vertical-align: middle;">
+                                      <tbody>
+                                        <tr>
+                                          <td valign="middle" style="line-height: 1px; font-size: 1px;">
+                                            <img
+                                              src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/120px-WhatsApp.svg.png"
+                                              width="24" height="24" style="display: block; border: 0;" alt="" />
+                                          </td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+                                  </a>
+                                  <!--<![endif]-->
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- CEO Signature block with hamza's requested details -->
+              <tr>
+                <td class="mobile-padding" align="left" valign="top"
+                  style="padding: 0 40px 40px 40px; border-top: 1px solid #f1f5f9; padding-top: 30px;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <tr>
+                        <td align="left" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 15px; line-height: 24px; color: #475569;">
+                          Looking forward to hearing from you.<br /><br />
+
+                          Best regards,<br /><br />
+
+                          <strong style="color: #0f172a; font-family: 'Outfit', sans-serif; font-size: 17px;">Muhammad
+                            Hamza Raza</strong><br />
+                          <span
+                            style="font-size: 13.5px; color: #64748b; font-weight: 600; display: block; padding-top: 2px;">CEO,
+                            Metaron Solutions</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td align="left" valign="top" style="padding-top: 15px;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tbody>
+                              <!-- LinkedIn Row -->
+                              <tr>
+                                <td valign="middle"
+                                  style="padding-bottom: 6px; font-family: 'Nunito', sans-serif; font-size: 13.5px; color: #475569;">
+                                  <strong style="color: #0f172a;">LinkedIn:</strong> <a
+                                    href="https://www.linkedin.com/in/muhammad-hamza-raza-ceo/" target="_blank"
+                                    style="color: #0f172a; text-decoration: underline;">linkedin.com/in/muhammad-hamza-raza-ceo/</a>
+                                </td>
+                              </tr>
+                              <!-- Phone Row -->
+                              <tr>
+                                <td valign="middle"
+                                  style="padding-bottom: 6px; font-family: 'Nunito', sans-serif; font-size: 13.5px; color: #475569;">
+                                  <strong style="color: #0f172a;">Phone/WhatsApp:</strong> <a href="tel:+923336795534"
+                                    style="color: #0f172a; text-decoration: underline;">+92 333 6795534</a>
+                                </td>
+                              </tr>
+                              <!-- Website Row -->
+                              <tr>
+                                <td valign="middle"
+                                  style="font-family: 'Nunito', sans-serif; font-size: 13.5px; color: #475569;">
+                                  <strong style="color: #0f172a;">Website:</strong> <a
+                                    href="https://metaron-solutions.site" target="_blank"
+                                    style="color: #0f172a; text-decoration: underline;">https://metaron-solutions.site</a>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Footer Block -->
+              <tr>
+                <td class="mobile-padding" align="center" valign="top"
+                  style="padding: 30px 40px; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
+                  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                    <tbody>
+                      <!-- Social Links -->
+                      <tr>
+                        <td align="center" valign="top" style="padding-bottom: 20px;">
+                          <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                            <tbody>
+                              <tr>
+                                <td style="padding: 0 10px;">
+                                  <a href="https://www.linkedin.com/company/metaron-solutions/" target="_blank"
+                                    style="color: #64748b; text-decoration: none; font-family: 'Outfit', sans-serif; font-size: 13px;">
+                                    LinkedIn
+                                  </a>
+                                </td>
+                                <td style="color: #cbd5e1; font-size: 12px;">&bull;</td>
+                                <td style="padding: 0 10px;">
+                                  <a href="https://x.com/metaronsolution" target="_blank"
+                                    style="color: #64748b; text-decoration: none; font-family: 'Outfit', sans-serif; font-size: 13px;">
+                                    X (Twitter)
+                                  </a>
+                                </td>
+                                <td style="color: #cbd5e1; font-size: 12px;">&bull;</td>
+                                <td style="padding: 0 10px;">
+                                  <a href="https://www.instagram.com/metaron_solutions?igsh=MXRsazg2d3F4eXM5cw=="
+                                    target="_blank"
+                                    style="color: #64748b; text-decoration: none; font-family: 'Outfit', sans-serif; font-size: 13px;">
+                                    Instagram
+                                  </a>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </tr>
+                      <!-- Legal & Unsubscribe -->
+                      <tr>
+                        <td align="center" valign="top"
+                          style="font-family: 'Nunito', sans-serif; font-size: 12px; line-height: 18px; color: #64748b;">
+                          I know your inbox is probably full already, so if this message wasn't useful or interrupted
+                          your workflow, <strong>I sincerely apologize.</strong> Thanks for your time, and I genuinely
+                          wish you and your
+                          team all the best. </td>
+                      </tr>
+                      <!-- Brand Footer Copy -->
+
+                    </tbody>
+                  </table>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+
+</html>
